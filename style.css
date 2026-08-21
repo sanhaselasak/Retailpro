@@ -1,27 +1,27 @@
 /* ============================= TOKENS ============================= */
 :root{
-  --bg: #F3EFFC;
+  --bg: #F6F2FE;
   --surface: #FFFFFF;
-  --surface-soft: #FBF9FF;
-  --primary: #7C5CFC;
-  --primary-dark: #5B3FD9;
-  --primary-deep: #3F2A99;
-  --primary-light: #C9BBFB;
-  --primary-tint: #F1ECFE;
+  --surface-soft: #FBF8FF;
+  --primary: #8B5CF6;
+  --primary-dark: #6D3FDE;
+  --primary-deep: #4B2AA8;
+  --primary-light: #D9CCFC;
+  --primary-tint: #F1EAFF;
   --ink: #241B45;
   --ink-soft: #4A3F72;
   --muted: #8E84B0;
-  --border: #E4DBFA;
-  --border-strong: #D3C3F7;
+  --border: #E6DCFB;
+  --border-strong: #D3C0F7;
   --success: #33B27D;
   --success-tint: #E4F7EE;
   --warning: #E8A33D;
   --warning-tint: #FCF1DE;
   --danger: #E85D75;
   --danger-tint: #FDECEF;
-  --shadow-sm: 0 1px 2px rgba(63, 42, 153, 0.06);
-  --shadow-md: 0 8px 24px rgba(90, 60, 200, 0.10);
-  --shadow-lg: 0 24px 60px rgba(60, 30, 150, 0.18);
+  --shadow-sm: 0 1px 2px rgba(75, 42, 168, 0.06);
+  --shadow-md: 0 10px 26px rgba(107, 60, 220, 0.12);
+  --shadow-lg: 0 26px 64px rgba(75, 30, 168, 0.20);
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 22px;
@@ -33,34 +33,35 @@
 }
 
 [data-theme="dark"]{
-  --bg: #1B1530;
-  --surface: #251E42;
-  --surface-soft: #2C2450;
-  --primary: #9B7FFF;
-  --primary-dark: #7C5CFC;
-  --primary-deep: #C9BBFB;
-  --primary-light: #4A3F80;
-  --primary-tint: #332A5C;
-  --ink: #F1EDFF;
-  --ink-soft: #C9C0F0;
-  --muted: #8E84B0;
-  --border: #392F60;
-  --border-strong: #4A3F80;
+  --bg: #150C29;
+  --surface: #221835;
+  --surface-soft: #2A1F44;
+  --primary: #B08CFF;
+  --primary-dark: #8B5CF6;
+  --primary-deep: #D9CCFC;
+  --primary-light: #453470;
+  --primary-tint: #2E2350;
+  --ink: #F3EEFF;
+  --ink-soft: #CBBFEE;
+  --muted: #948AB8;
+  --border: #362A57;
+  --border-strong: #47376E;
   --success-tint: #1E3A2E;
   --warning-tint: #3D2E14;
   --danger-tint: #3D1E27;
 }
 [data-theme="dark"] body{
   background:
-    radial-gradient(1100px 500px at 100% -10%, #2C2450 0%, transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, #251E42 0%, transparent 55%),
+    radial-gradient(1100px 500px at 100% -10%, #2E2350 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, #221835 0%, transparent 55%),
     var(--bg);
 }
-[data-theme="dark"] .receipt-box{ background:#2A2445; color:#E5DFFF; }
+[data-theme="dark"] .receipt-box{ background:#271C40; color:#E5DFFF; }
 [data-theme="dark"] .receipt-box::before,
 [data-theme="dark"] .receipt-box::after{
-  background-image: radial-gradient(circle at 8px 6px, transparent 6px, #2A2445 6.5px);
+  background-image: radial-gradient(circle at 8px 6px, transparent 6px, #271C40 6.5px);
 }
+[data-theme="dark"] .stat-card::before{ opacity:.85; }
 
 *{ box-sizing:border-box; }
 html,body{ height:100%; }
@@ -148,13 +149,15 @@ a{ color: var(--primary-dark); }
 }
 .login-side{
   background:
-    radial-gradient(600px 400px at 20% 0%, rgba(255,255,255,.16), transparent 60%),
-    linear-gradient(155deg, var(--primary) 0%, var(--primary-dark) 55%, var(--primary-deep) 100%);
+    radial-gradient(600px 400px at 20% 0%, rgba(255,255,255,.18), transparent 60%),
+    linear-gradient(155deg, rgba(139,92,246,.93) 0%, rgba(109,63,222,.93) 55%, rgba(56,29,140,.95) 100%),
+    url('assets/login_bg.png') center/cover no-repeat;
   color:#fff; padding:48px 40px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;
 }
 .login-side::after{ content:""; position:absolute; width:340px; height:340px; border-radius:50%; background: rgba(255,255,255,.08); right:-120px; bottom:-140px; }
 .brand-mark{ display:flex; align-items:center; gap:10px; }
-.brand-mark .mark{ width:38px; height:38px; border-radius:11px; background: rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; font-size:19px; border:1px solid rgba(255,255,255,.3); flex-shrink:0; }
+.brand-mark .mark{ width:38px; height:38px; border-radius:11px; background: #fff; display:flex; align-items:center; justify-content:center; font-size:19px; border:1px solid rgba(255,255,255,.3); flex-shrink:0; box-shadow: 0 4px 10px rgba(0,0,0,.12); overflow:hidden; }
+.brand-mark .mark img{ width:100%; height:100%; object-fit:cover; }
 .brand-mark span{ font-family: var(--font-display); font-weight:700; font-size:19px; letter-spacing:-0.02em; white-space:nowrap; }
 .login-side h1{ color:#fff; font-size:32px; line-height:1.15; margin-top:36px; max-width:320px; }
 .login-side p.tag{ color: rgba(255,255,255,.78); margin-top:14px; font-size:14.5px; max-width:300px; line-height:1.55; }
@@ -246,11 +249,24 @@ a{ color: var(--primary-dark); }
 .bell-btn:hover{ background: var(--primary-tint); }
 .bell-dot{ position:absolute; top:-4px; right:-4px; background: var(--danger); color:#fff; font-size:10px; font-weight:700; min-width:17px; height:17px; border-radius:9px; display:flex; align-items:center; justify-content:center; border:2px solid var(--surface); }
 
+/* --- mobile hamburger (topbar) + off-canvas sidebar --- */
+.mobile-menu-btn{
+  display:none; width:40px; height:40px; border-radius:12px; border:1.5px solid var(--border-strong);
+  background:var(--surface); font-size:17px; align-items:center; justify-content:center; flex-shrink:0;
+}
+.mobile-menu-btn:hover{ background: var(--primary-tint); }
+.topbar-left{ display:flex; align-items:center; gap:12px; }
+.sidebar-overlay{
+  display:none; position:fixed; inset:0; background: rgba(20, 10, 45, .5); backdrop-filter: blur(2px);
+  z-index:150; opacity:0; pointer-events:none; transition: opacity .22s ease;
+}
+
 .view-body{ padding:26px 30px 60px; flex:1; }
 
 /* ============================= DASHBOARD ============================= */
 .stat-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-bottom:22px; }
 .stat-card{ padding:20px; position:relative; overflow:hidden; }
+.stat-card::before{ content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--primary), var(--primary-dark)); }
 .stat-card .stat-ic{ width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:17px; margin-bottom:14px; }
 .stat-card .stat-val{ font-family: var(--font-display); font-size:26px; font-weight:700; }
 .stat-card .stat-label{ font-size:12.5px; color:var(--muted); margin-top:3px; font-weight:500; }
@@ -374,11 +390,47 @@ table.data-table tbody tr:last-child td{ border-bottom:none; }
 
 @media (max-width: 980px){
   .app-grid{ grid-template-columns:1fr; }
-  .sidebar{ display:none; }
+
+  /* Sidebar becomes a slide-in drawer instead of vanishing */
+  .sidebar{
+    position:fixed; top:0; left:0; z-index:200; height:100vh; width:264px;
+    transform: translateX(-100%); transition: transform .24s cubic-bezier(.2,.8,.3,1);
+    box-shadow: var(--shadow-lg);
+  }
+  .app-grid.mobile-nav-open .sidebar{ transform: translateX(0); }
+  .app-grid.mobile-nav-open .sidebar-overlay{ display:block; opacity:1; pointer-events:auto; }
+  .sidebar-collapsed .sidebar{ padding:18px 14px; align-items:stretch; }
+  .sidebar-collapsed .brand-mark span,
+  .sidebar-collapsed .nav-item .lbl,
+  .sidebar-collapsed .user-chip .user-meta,
+  .sidebar-collapsed .logout-btn .lbl{ display:inline; }
+  .sidebar-collapsed .nav-item{ justify-content:flex-start; width:100%; margin-left:0; }
+
+  .mobile-menu-btn{ display:flex; }
+  .topbar{ padding:14px 16px; }
+  .view-body{ padding:18px 16px 50px; }
+
   .pos-grid{ grid-template-columns:1fr; }
   .product-grid{ grid-template-columns: repeat(2,1fr); }
   .stat-grid{ grid-template-columns: repeat(2,1fr); }
   .dash-grid{ grid-template-columns:1fr; }
+  .cart-panel{ position:static; }
+
   .login-wrap{ grid-template-columns:1fr; }
   .login-side{ display:none; }
+  .login-form-side{ padding:38px 28px; }
+}
+
+@media (max-width: 560px){
+  .topbar h2{ font-size:17px; }
+  .topbar .sub{ display:none; }
+  .stat-grid{ grid-template-columns: 1fr 1fr; gap:10px; }
+  .product-grid{ grid-template-columns: repeat(2,1fr); gap:10px; }
+  .product-card{ padding:12px; }
+  #login-screen{ padding:12px; }
+  .login-wrap{ border-radius:20px; }
+  .login-form-side{ padding:30px 20px; }
+  .receipt-box{ width:100%; padding:22px 16px; }
+  .modal-box > div{ width:100% !important; max-width:100% !important; box-sizing:border-box; }
+  .filter-row .input, .filter-row select.input{ min-width:0; flex:1 1 140px; }
 }

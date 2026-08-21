@@ -176,18 +176,34 @@ function logout() {
   if (session.username) logAudit(session.username, "Logout", "Auth", "");
   session = { role: null, username: null, fullName: null };
   cart = {}; employeesUnlocked = false;
+  toggleMobileMenu(false);
   document.getElementById('login-screen').style.display = 'flex';
   document.getElementById('app-shell').style.display = 'none';
   document.getElementById('login-username').value = '';
   document.getElementById('login-password').value = '';
 }
 
+function isMobileView() { return window.innerWidth <= 980; }
+
 function toggleSidebar() {
+  if (isMobileView()) { toggleMobileMenu(); return; }
   sidebarCollapsed = !sidebarCollapsed;
   const grid = document.getElementById('app-grid');
   grid.classList.toggle('sidebar-collapsed', sidebarCollapsed);
   document.getElementById('sidebar-toggle-btn').title = sidebarCollapsed ? "Expand menu" : "Collapse menu";
 }
+
+function toggleMobileMenu(open) {
+  const grid = document.getElementById('app-grid');
+  const willOpen = (open === undefined) ? !grid.classList.contains('mobile-nav-open') : open;
+  grid.classList.toggle('mobile-nav-open', willOpen);
+  const toggleBtn = document.getElementById('sidebar-toggle-btn');
+  if (toggleBtn) toggleBtn.textContent = willOpen ? '✕' : '☰';
+}
+
+window.addEventListener('resize', () => {
+  if (!isMobileView()) toggleMobileMenu(false);
+});
 
 function openForgotPassword() {
   showModal(`
@@ -255,6 +271,7 @@ function navigate(key) {
   }
   currentView = key;
   renderAll();
+  if (isMobileView()) toggleMobileMenu(false);
   if (key === 'ml') setTimeout(renderForecast, 0);
 }
 
@@ -1040,6 +1057,17 @@ function showToast(msg, icon) {
 }
 function toggleTheme() {
   const isDark = document.body.getAttribute('data-theme') === 'dark';
-  document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  const next = isDark ? 'light' : 'dark';
+  document.body.setAttribute('data-theme', next);
   document.getElementById('theme-toggle-btn').textContent = isDark ? '🌙' : '☀️';
+  try { localStorage.setItem('retailpro-theme', next); } catch (e) {}
 }
+(function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem('retailpro-theme'); } catch (e) {}
+  if (saved === 'dark') {
+    document.body.setAttribute('data-theme', 'dark');
+    const btn = document.getElementById('theme-toggle-btn');
+    if (btn) btn.textContent = '☀️';
+  }
+})();

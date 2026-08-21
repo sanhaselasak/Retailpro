@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RetailPro · POS &amp; Inventory</title>
+<link rel="icon" type="image/x-icon" href="assets/logo.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -15,7 +16,7 @@
   <div class="login-wrap">
     <div class="login-side">
       <div>
-        <div class="brand-mark"><div class="mark">🛍️</div><span>RetailPro</span></div>
+        <div class="brand-mark"><div class="mark"><img src="assets/logo.png" alt="RetailPro logo"></div><span>RetailPro</span></div>
         <h1>The till, the stockroom, and the staff list — one soft-purple system.</h1>
         <p class="tag">POS checkout, live inventory, purchase orders, refunds, an audit trail and employee access — all in one place.</p>
       </div>
@@ -59,9 +60,10 @@
 <!-- ============================= APP SHELL ============================= -->
 <div id="app-shell">
   <div class="app-grid" id="app-grid">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleMobileMenu(false)"></div>
     <div class="sidebar">
       <div class="sidebar-head">
-        <div class="brand-mark"><div class="mark">🛍️</div><span>RetailPro</span></div>
+        <div class="brand-mark"><div class="mark"><img src="assets/logo.png" alt="RetailPro logo"></div><span>RetailPro</span></div>
         <button class="sidebar-toggle" id="sidebar-toggle-btn" onclick="toggleSidebar()" title="Collapse menu">☰</button>
       </div>
       <div id="nav-list" style="width:100%;"></div>
@@ -79,9 +81,12 @@
 
     <div class="main-col">
       <div class="topbar">
-        <div>
-          <h2 id="topbar-title">Dashboard</h2>
-          <div class="sub" id="topbar-sub">Here's what's happening today</div>
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu(true)" title="Open menu">☰</button>
+          <div>
+            <h2 id="topbar-title">Dashboard</h2>
+            <div class="sub" id="topbar-sub">Here's what's happening today</div>
+          </div>
         </div>
         <div class="topbar-actions">
           <button class="bell-btn" onclick="openAlerts()">🔔<span id="bell-dot" class="bell-dot" style="display:none;">0</span></button>
