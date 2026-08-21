@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetailPro · POS &amp; Inventory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================= LOGIN SCREEN ============================= -->
+<div id="login-screen">
+  <div class="login-wrap">
+    <div class="login-side">
+      <div>
+        <div class="brand-mark"><div class="mark">🛍️</div><span>RetailPro</span></div>
+        <h1>The till, the stockroom, and the staff list — one soft-purple system.</h1>
+        <p class="tag">POS checkout, live inventory, purchase orders, refunds, an audit trail and employee access — all in one place.</p>
+      </div>
+      <div class="login-receipt">
+        <div class="r-row"><span>Basmati Rice 5kg</span><span>$86.37</span></div>
+        <div class="r-row"><span>&nbsp;&nbsp;· 15% off perishable</span><span>−$12.96</span></div>
+        <div class="r-row"><span>Wireless Earbuds</span><span>$64.76</span></div>
+        <div class="r-row r-total"><span>TOTAL</span><span>$149.94</span></div>
+      </div>
+    </div>
+    <div class="login-form-side">
+      <h2 style="font-size:22px;">Welcome back</h2>
+      <p style="color:var(--muted); font-size:13px; margin-top:6px;">Sign in to open the register.</p>
+
+      <div class="role-toggle" style="margin-top:22px;">
+        <button id="role-admin-btn" class="active" onclick="setRole('Admin')">🛡️ Admin</button>
+        <button id="role-employee-btn" onclick="setRole('Employee')">🧑‍💼 Employee</button>
+      </div>
+
+      <div id="login-error" class="login-error"></div>
+
+      <div class="form-row">
+        <label class="field-label">Username</label>
+        <input class="input" id="login-username" placeholder="e.g. admin" autocomplete="off">
+      </div>
+      <div class="form-row">
+        <label class="field-label">Password</label>
+        <input class="input" id="login-password" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')attemptLogin()">
+      </div>
+      <button class="btn btn-primary" style="width:100%; padding:13px;" onclick="attemptLogin()">Sign In →</button>
+      <button class="forgot-link" onclick="openForgotPassword()">Forgot password?</button>
+
+      <div class="demo-hint">
+        <b>Demo logins</b> — Admin: <span class="mono">admin / admin123</span><br>
+        Employee: <span class="mono">staff / staff123</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= APP SHELL ============================= -->
+<div id="app-shell">
+  <div class="app-grid" id="app-grid">
+    <div class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-mark"><div class="mark">🛍️</div><span>RetailPro</span></div>
+        <button class="sidebar-toggle" id="sidebar-toggle-btn" onclick="toggleSidebar()" title="Collapse menu">☰</button>
+      </div>
+      <div id="nav-list" style="width:100%;"></div>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="user-avatar">A</div>
+          <div class="user-meta">
+            <div class="name" id="user-name">Admin</div>
+            <div class="role" id="user-role">Administrator</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">↩ <span class="lbl">Log Out</span></button>
+      </div>
+    </div>
+
+    <div class="main-col">
+      <div class="topbar">
+        <div>
+          <h2 id="topbar-title">Dashboard</h2>
+          <div class="sub" id="topbar-sub">Here's what's happening today</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="bell-btn" onclick="openAlerts()">🔔<span id="bell-dot" class="bell-dot" style="display:none;">0</span></button>
+          <button class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()">🌙</button>
+        </div>
+      </div>
+      <div class="view-body scrollbar-thin" id="view-body"></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
